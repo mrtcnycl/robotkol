@@ -4,6 +4,14 @@ Bilgisayar veya harici işlemci bağımlılığı olmadan, doğrudan **Sipeed Ta
 
 Ayrıca kart üzerindeki **BL702 USB-UART (`COM7`, 921600 baud)** üzerinden hem **Donanım-Döngüde Test (Hardware-in-the-Loop / HIL)** video enjeksiyonu hem de HDMI monitör yokken bilgisayardan **~18 FPS Canlı Kamera & OSD İzleme** (`fpga_live_monitor.py`) desteği içerir.
 
+> **YENİ — v2 tasarımı (`fpga/src/top_v2.v`):** Orijinal yönteme **şekil + kontrast + küçük sinir ağı** ile
+> göz bebeği seçme eklendi. Kaşı seçme hatası %23,5 → %3,0 (kişiye göre ayrılmış test). Kapalı gözde
+> "göz bebeği yok" diyebiliyor. Ağın ağırlıkları **microSD karttaki `AGIRLIK.BIN`'den** okunuyor.
+> Orijinal dosyalar değiştirilmedi.
+> - Yöntem ve sonuçlar: [`docs/YENI_YONTEM.md`](docs/YENI_YONTEM.md)
+> - Adım adım kullanım: [`KULLANIM_KILAVUZU.md`](KULLANIM_KILAVUZU.md)
+> - Kısıtlar ve kurallar: [`AGENTS.md`](AGENTS.md)
+
 ---
 
 ## Öne Çıkan Özellikler
