@@ -9,7 +9,8 @@ Depoda **iki tasarım** vardır:
 | Tasarım | Üst modül / proje | Ne |
 |---|---|---|
 | **v1 (orijinal)** | `fpga/src/top.v`, `fpga/eye_tracker_9k.gprj`, `fpga/build.tcl` | `pupil_detector.v` (v9) — tek kazanan, "yok" demez |
-| **v2 (yeni)** | `fpga/src/top_v2.v`, `fpga/v2/eye_tracker_9k_v2.gprj`, `fpga/v2/build_v2.tcl` | v1 + şekil/kontrast adayları + küçük sinir ağı + SD karttan ağırlık |
+| **v2 (HDMI + SD)** | `fpga/src/top_v2.v`, `fpga/v2/eye_tracker_9k_v2.gprj`, `fpga/v2/build_v2.tcl` | v1 + şekil/kontrast adayları + küçük sinir ağı + SD karttan ağırlık |
+| **v2_usb (HDMI'sız ana sistem)** | `fpga/src/top_usb_v2.v`, `fpga/v2_usb/eye_tracker_9k_usb_v2.gprj`, `fpga/v2_usb/build_usb_v2.tcl` | HDMI'sız (`10/26` BSRAM, `18.5 FPS` 80×60 ping-pong) + `aday_secici_v2` (simetri koruması) + `sinir_agi_v3` (sol-sağ göz köşesi kafesi + bağıl koyuluk) + 6 ms USB ağırlık yükleme (`uart_hil_bridge_v3`) + SD (`6.3 MHz` SPI) |
 
 **Kural:** v1 dosyaları değiştirilmez. v2 değişiklikleri `*_v2.*` kopyalarında ve yeni modüllerde yapılır.
 Ayrıntılı yöntem: `docs/YENI_YONTEM.md`. Kullanım ve komutlar: `KULLANIM_KILAVUZU.md`.

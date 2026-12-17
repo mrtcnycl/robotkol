@@ -23,7 +23,18 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from fpga_baglanti_testi import SeriPort, com_portlarini_listele  # noqa: E402
 
 PROJE = Path(__file__).resolve().parent.parent
-PROGRAMCI = Path(r"C:\Gowin\Gowin_V1.9.11.03_Education_x64\Programmer\bin\programmer_cli.exe")
+def _programci_bul():
+    varsayilan = Path(r"C:\Gowin\Gowin_V1.9.11.03_Education_x64\Programmer\bin\programmer_cli.exe")
+    if varsayilan.exists():
+        return varsayilan
+    gowin_kok = Path(r"C:\Gowin")
+    if gowin_kok.exists():
+        bulunan = sorted(gowin_kok.rglob("programmer_cli.exe"))
+        if bulunan:
+            return bulunan[-1]
+    return varsayilan
+
+PROGRAMCI = _programci_bul()
 SON_FS = PROJE / "fpga" / "v2" / "impl" / "pnr" / "eye_tracker_9k_v2.fs"
 SURUMLER = PROJE / "fpga" / "v2" / "surumler"
 

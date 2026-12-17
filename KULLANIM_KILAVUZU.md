@@ -76,9 +76,13 @@ Bütün komutlar **proje klasöründe açılmış terminalde** yazılır:
   - FPGA karta asla yazmaz, karttaki diğer dosyalara dokunmaz.
 
 ### A7. FPGA kaynakları
-- Mantık alanının ~%99'u, blok RAM'in 26/26'sı dolu.
-- Çalışma hızı 25,2 MHz'te ihlalsiz (rapor: `fpga\v2\impl\pnr\eye_tracker_9k_v2.rpt.html`).
-- HDMI ve büyük görüntü belleği ana sistemde çıkarılınca yer açılacak.
+- **v2 (HDMI + SD):** Mantık ~%99, BSRAM 26/26 dolu, `25.2 MHz` ihlalsiz.
+- **v2_usb (HDMI'sız güncel ana sistem — `fpga/v2_usb/`, `v6_1_kose.fs`):**
+  - HDMI kaldırıldı, `80x60` ping-pong USB tamponu ile **BSRAM `10/26 (%39)`** (`16` BSRAM boş), `Logic %84`, `CLS %97`, **`clk_pix Fmax = 25.316 MHz` (0 Setup / 0 Hold)**.
+  - Donanımda **sol-sağ göz köşesi kafesi (`sinir_agi_v3.v`)**, **uçurum simetri koruması (`aday_secici_v2.v`)** ve canlı **2-karelik sıçrama süzgeci (`top_usb_v2.v`)** bulunur; Raspberry Pi'ye takıldığında tek başına çalışır.
+  - **Hızlı kısayollar:**
+    - `RONTGEN_AC.bat`: `~18.5 FPS` canlı eşmerkezli halkalı takip (`1=v5.1`, `2=v5.2`, `3=v6`, `4=v6.1` ile 6 ms'de USB'den canlı model değiştirme, `S=foto`).
+    - `ISIK_TESTI_AC.bat`: `50 / 71 / 100 / 141 / 200 cm` ve `Işıksız` kademelerinde tek kayıtta **Eski Model vs Yeni Model** fiziksel FPGA karşılaştırması.
 
 ---
 

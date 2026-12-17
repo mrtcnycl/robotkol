@@ -7,7 +7,12 @@ Ayrıca kart üzerindeki **BL702 USB-UART (`COM7`, 921600 baud)** üzerinden hem
 > **YENİ — v2 tasarımı (`fpga/src/top_v2.v`):** Orijinal yönteme **şekil + kontrast + küçük sinir ağı** ile
 > göz bebeği seçme eklendi. Kaşı seçme hatası %23,5 → %3,0 (kişiye göre ayrılmış test). Kapalı gözde
 > "göz bebeği yok" diyebiliyor. Ağın ağırlıkları **microSD karttaki `AGIRLIK.BIN`'den** okunuyor.
-> Orijinal dosyalar değiştirilmedi.
+>
+> **GÜNCEL — HDMI'sız Ana Sistem (`fpga/src/top_usb_v2.v`, `fpga/v2_usb/`):**
+> - HDMI tamamen kaldırıldı, `80x60` ping-pong tampon (`frame_buffer_pp80_bram.v`) ile **BSRAM `26/26 → 10/26 (%39)`**'a düştü (`16` BSRAM boş, `18.5 FPS` yırtılmasız canlı USB akışı).
+> - **Donanım göz köşesi kafesi + bağıl koyuluk (`aday_secici_v2.v` + `sinir_agi_v3.v`)** ve canlı 2-karelik sıçrama süzgeci eklendi (`clk_pix Fmax = 25.316 MHz`, **0 Setup / 0 Hold**).
+> - microSD'ye ek olarak **USB-UART üzerinden 6 ms'de canlı ağırlık yükleme** (`0x57 0xA7 + 520 bayt`) ve masaüstü kısayolları ([RONTGEN_AC.bat](RONTGEN_AC.bat), [ISIK_TESTI_AC.bat](ISIK_TESTI_AC.bat)) eklendi.
+> - Orijinal v1 ve v2 dosyaları değiştirilmedi.
 > - Yöntem ve sonuçlar: [`docs/YENI_YONTEM.md`](docs/YENI_YONTEM.md)
 > - Adım adım kullanım: [`KULLANIM_KILAVUZU.md`](KULLANIM_KILAVUZU.md)
 > - Kısıtlar ve kurallar: [`AGENTS.md`](AGENTS.md)

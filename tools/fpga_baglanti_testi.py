@@ -110,21 +110,29 @@ class SeriPort:
 
 
 def com_portlarini_listele():
-    portlar = []
+    usb_portlar, diger_portlar = [], []
     try:
         anahtar = winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, r"HARDWARE\DEVICEMAP\SERIALCOMM")
     except OSError:
-        return portlar
+        return []
     i = 0
     while True:
         try:
-            _, deger, _ = winreg.EnumValue(anahtar, i)
+            ad, deger, _ = winreg.EnumValue(anahtar, i)
         except OSError:
             break
-        portlar.append(str(deger))
+        ad_k = str(ad).lower()
+        p = str(deger)
+        # Bluetooth sanal COM portlarını (BthModem) atla — Windows hata 121 verir
+        if "bth" not in ad_k:
+            if any(k in ad_k for k in ("vcp", "usbser", "silab", "ftdi", "ch34")):
+                usb_portlar.append(p)
+            else:
+                diger_portlar.append(p)
         i += 1
     winreg.CloseKey(anahtar)
-    return sorted(portlar, key=lambda p: int("".join(c for c in p if c.isdigit()) or 0))
+    sirala = lambda lst: sorted(lst, key=lambda p: int("".join(c for c in p if c.isdigit()) or 0))
+    return sirala(usb_portlar) + sirala(diger_portlar)
 
 
 def telemetri_coz(p):
