@@ -7,6 +7,7 @@ fpga/impl/
 *.vg
 *.vo
 *.sdf
+*.gprj.user
 
 # Simulation outputs
 *.vcd
@@ -18,3 +19,37 @@ fpga/impl/
 Thumbs.db
 .vscode/
 .idea/
+__pycache__/
+
+# ---- v2 eki ----
+# Derleme ve simülasyon çıktıları
+fpga/v2/impl/
+fpga/v2_usb/impl/
+fpga/sim/calisma/
+fpga/sim/sd_imaj/
+analiz/sd_sim/
+
+# Hazır v2 tasarımı ve SD kart ağırlık dosyası depoda KALSIN
+!fpga/v2/surumler/v5_sd_kart.fs
+!analiz/model/AGIRLIK.BIN
+
+# Eski sürüm bitstream'leri (yerel)
+fpga/v2/surumler/v*_kaynak/
+
+# GİZLİLİK: yüz görüntüsü içeren kayıtlar, etiketler, sonuçlar ve videolar depoya GİRMEZ
+analiz/kareler/
+analiz/kayitlar/
+analiz/etiketler/
+analiz/eski_yontem/
+analiz/yeni_yontem/
+analiz/karsilastirma/
+analiz/video_bilgi/
+analiz/isik_testi/
+analiz/dis_fotolar/
+analiz/rontgen/
+analiz/*.png
+paylasim/
+
+# Yerel yedek ve yükleme klasörleri
+yedek/
+github_yukleme/

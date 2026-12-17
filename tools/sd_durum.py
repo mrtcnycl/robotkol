@@ -35,6 +35,10 @@ def main():
         ser.temizle()
         ser.yaz(b"\x00")
         time.sleep(0.05)
+        if "--yenile" in sys.argv:
+            print("SD kart yeniden okunuyor ('R' komutu)...")
+            ser.yaz(b"\x52")
+            time.sleep(0.35)
         ser.temizle()
         ser.yaz(b"\x53")
         p = ser.oku(8, sure_sn=1.0)
