@@ -52,6 +52,7 @@ analiz/rontgen/
 analiz/ablasyon/
 analiz/*.png
 paylasim/
+test_videos/
 
 # Yerel yedek ve yükleme klasörleri
 yedek/
