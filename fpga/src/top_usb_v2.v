@@ -347,10 +347,11 @@ module top_usb_v2 (
     wire [7:0]  n_y;
     wire [31:0] n_z;
 
-    wire        w_yaz_eff   = uart_w_busy ? uart_w_yaz   : sd_w_yaz;
-    wire [7:0]  w_adres_eff = uart_w_busy ? uart_w_adres : sd_w_adres;
-    wire [31:0] w_veri_eff  = uart_w_busy ? uart_w_veri  : sd_w_veri;
-    wire        w_gec_eff   = !uart_w_busy && sd_gecerli;
+    wire        uart_w_sel  = uart_w_busy || uart_w_yaz;
+    wire        w_yaz_eff   = uart_w_sel ? uart_w_yaz   : sd_w_yaz;
+    wire [7:0]  w_adres_eff = uart_w_sel ? uart_w_adres : sd_w_adres;
+    wire [31:0] w_veri_eff  = uart_w_sel ? uart_w_veri  : sd_w_veri;
+    wire        w_gec_eff   = !uart_w_sel && sd_gecerli;
 
     sinir_agi_v3 #(.AGIRLIK_DOSYASI("agirlik.hex")) u_sinir_agi (
         .clk(clk_pix), .rst_n(video_rst_n),

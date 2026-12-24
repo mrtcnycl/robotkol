@@ -4,13 +4,14 @@ Bu belge, **Tang Nano 9K FPGA Tabanlı Gerçek Zamanlı Göz Bebeği Takip Siste
 ajanları (Codex, Claude Code vb.) ve geliştiriciler için donanım kısıtlarını, mimari kuralları, derleme/yükleme
 komutlarını ve doğrulama iş akışlarını tanımlar.
 
-Depoda **iki tasarım** vardır:
+Depoda **üç ana tasarım** ve bir **ablasyon paketi** vardır:
 
 | Tasarım | Üst modül / proje | Ne |
 |---|---|---|
 | **v1 (orijinal)** | `fpga/src/top.v`, `fpga/eye_tracker_9k.gprj`, `fpga/build.tcl` | `pupil_detector.v` (v9) — tek kazanan, "yok" demez |
 | **v2 (HDMI + SD)** | `fpga/src/top_v2.v`, `fpga/v2/eye_tracker_9k_v2.gprj`, `fpga/v2/build_v2.tcl` | v1 + şekil/kontrast adayları + küçük sinir ağı + SD karttan ağırlık |
 | **v2_usb (HDMI'sız ana sistem)** | `fpga/src/top_usb_v2.v`, `fpga/v2_usb/eye_tracker_9k_usb_v2.gprj`, `fpga/v2_usb/build_usb_v2.tcl` | HDMI'sız (`10/26` BSRAM, `18.5 FPS` 80×60 ping-pong) + `aday_secici_v2` (simetri koruması) + `sinir_agi_v3` (sol-sağ göz köşesi kafesi + bağıl koyuluk) + 6 ms USB ağırlık yükleme (`uart_hil_bridge_v3`) + SD (`6.3 MHz` SPI) |
+| **v2_usb/ablasyon** | `fpga/v2_usb/ablasyon/top_ablasyon.v`, `eye_tracker_abl.gprj`, `build_abl.tcl` | Parametreli ablasyon kopyaları (`pupil_detector_abl`, `aday_secici_abl`, `sinir_agi_abl`, `abl_param.vh`): 17 FPGA tasarımı (M0–M3 modül, 16/12/8-bit kuantizasyon, ROI şekli, `C_GAP`/`KAFES_W` taraması) |
 
 **Kural:** v1 dosyaları değiştirilmez. v2 değişiklikleri `*_v2.*` kopyalarında ve yeni modüllerde yapılır.
 Ayrıntılı yöntem: `docs/YENI_YONTEM.md`. Kullanım ve komutlar: `KULLANIM_KILAVUZU.md`.
@@ -117,7 +118,7 @@ değiştiren herkes Python modelini de değiştirmeli ve aşağıdaki testleri �
 
 ---
 
-## 4. USB-UART Protokolü (`uart_hil_bridge.v` / `uart_hil_bridge_v2.v`)
+## 4. USB-UART Protokolü (`uart_hil_bridge.v` / `uart_hil_bridge_v2.v` / `uart_hil_bridge_v3.v`)
 
 | Komut | Cevap |
 |---|---|
@@ -128,6 +129,7 @@ değiştiren herkes Python modelini de değiştirmeli ve aşağıdaki testleri �
 | `0x00` | HIL modundan çıkıp canlı kameraya dön |
 | **v2:** `0x4E` (`'N'`) / `0x45` (`'E'`) | Yeni / eski yöntemi seç (cevap yok) |
 | **v2:** `0x53` (`'S'`) | Telemetri paketi; bayt 3–6 = SD teşhis bilgisi, bayt 7 = `0xA0 \| SD durum kodu` |
+| **v2_usb (`v3`):** `0x57 0xA7` + 520 bayt | 130 × int32 ağırlığı (`W1`, `B1`, `W2`, `B2`, `KAYDIR1`) 6 ms'de BSRAM'e yazar → 8 bayt ACK. (`uart_w_busy = (cmd_state == CMD_W_LOAD) \|\| uart_w_yaz` son kelime `KAYDIR1` yazımını korur.) |
 
 Durum baytı: bit0 `pupil_valid`, bit1 `pupil_x[8]`, bit2 `core_x[8]`, **bit3 seçili yöntem (1 = yeni, v2)**,
 bit4 `glint_valid`, bit5 `stream_active`, bit6 `cam_init_done`, bit7 `hil_active`.
@@ -146,6 +148,7 @@ py -3.9 tools\sd_sim_testi.py        # SD okuyucu, sahte kartla 7 durum (beklene
 py -3.9 tools\yeni_tasarimi_yukle.py   # son derlenen v2'yi karta yükle (SRAM)
 py -3.9 tools\sd_durum.py              # beklenen: kod 1 (SD'den yüklendi)
 py -3.9 tools\yeni_yontem_fpga.py vid4 # kart = Python, beklenen: %100
+python tools\ablasyon_bitbirebir_test.py # v2_usb/ablasyon 16/12/8-bit USB ağırlık + FPGA = Python (%100)
 ```
 
 ---
@@ -169,4 +172,4 @@ Ağırlık değişince FPGA'yı yeniden derlemek gerekmez: `AGIRLIK.BIN` SD kart
 
 Kamera kayıtları, etiketler, sonuç CSV'leri ve karşılaştırma videoları **gerçek kişilerin yüzünü** içerir.
 Bunlar **asla depoya eklenmez**: `analiz/kareler`, `kayitlar`, `etiketler`, `eski_yontem`, `yeni_yontem`,
-`karsilastirma` ve `paylasim/`. Bkz. `.gitignore`. Depoda yalnızca kod, tasarım ve eğitilmiş ağırlıklar bulunur.
+`karsilastirma`, `isik_testi`, `ablasyon` ve `paylasim/`. Bkz. `.gitignore`. Depoda yalnızca kod, tasarım ve eğitilmiş ağırlıklar bulunur.

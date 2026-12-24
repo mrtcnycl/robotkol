@@ -11,7 +11,8 @@ Ayrıca kart üzerindeki **BL702 USB-UART (`COM7`, 921600 baud)** üzerinden hem
 > **GÜNCEL — HDMI'sız Ana Sistem (`fpga/src/top_usb_v2.v`, `fpga/v2_usb/`):**
 > - HDMI tamamen kaldırıldı, `80x60` ping-pong tampon (`frame_buffer_pp80_bram.v`) ile **BSRAM `26/26 → 10/26 (%39)`**'a düştü (`16` BSRAM boş, `18.5 FPS` yırtılmasız canlı USB akışı).
 > - **Donanım göz köşesi kafesi + bağıl koyuluk (`aday_secici_v2.v` + `sinir_agi_v3.v`)** ve canlı 2-karelik sıçrama süzgeci eklendi (`clk_pix Fmax = 25.316 MHz`, **0 Setup / 0 Hold**).
-> - microSD'ye ek olarak **USB-UART üzerinden 6 ms'de canlı ağırlık yükleme** (`0x57 0xA7 + 520 bayt`) ve masaüstü kısayolları ([RONTGEN_AC.bat](RONTGEN_AC.bat), [ISIK_TESTI_AC.bat](ISIK_TESTI_AC.bat)) eklendi.
+> - microSD'ye ek olarak **USB-UART üzerinden 6 ms'de canlı ağırlık yükleme** (`0x57 0xA7 + 520 bayt`, 130 kelime / `KAYDIR1` dahil `%100` bit-birebir doğrulamalı) ve masaüstü kısayolları ([RONTGEN_AC.bat](RONTGEN_AC.bat), [ISIK_TESTI_AC.bat](ISIK_TESTI_AC.bat), [ABLASYON_TEST_AC.bat](ABLASYON_TEST_AC.bat), [ABLASYON_TEK_KAYIT_AC.bat](ABLASYON_TEK_KAYIT_AC.bat)) eklendi.
+> - **Donanım Ablasyon Paketi (`fpga/v2_usb/ablasyon/` + `tools/ablasyon_*.py`):** 17 ayrı parametreli FPGA tasarımı (Modül M0→M3, 16/12/8-bit kuantizasyon, Dikdörtgen/Baklava/Daire/Kare ROI, bağıl koyuluk `X` ve kafes genişliği `W` taraması) sıfır zamanlama ihlaliyle (`Setup = 0, Hold = 0`, `10/26 BSRAM`) sentezlenip fiziksel Tang Nano 9K üzerinde USB-HIL ile doğrulandı.
 > - Orijinal v1 ve v2 dosyaları değiştirilmedi.
 > - Yöntem ve sonuçlar: [`docs/YENI_YONTEM.md`](docs/YENI_YONTEM.md)
 > - Adım adım kullanım: [`KULLANIM_KILAVUZU.md`](KULLANIM_KILAVUZU.md)
@@ -52,14 +53,22 @@ Ayrıca kart üzerindeki **BL702 USB-UART (`COM7`, 921600 baud)** üzerinden hem
 ```text
 ├── AGENTS.md                        # Geliştirici ve AI ajan mimari/kısıt kılavuzu
 ├── README.md                        # Proje dokümantasyonu
+├── KULLANIM_KILAVUZU.md             # Adım adım kurulum, test ve sunum kılavuzu
 ├── CANLI_KAMERA_AC.bat              # PC üzerinde canlı FPGA kamera + OSD penceresini açan kısayol
-├── fpga_live_monitor.py             # USB-UART (COM7) üzerinden ~18 FPS canlı masaüstü izleme arayüzü
+├── RONTGEN_AC.bat                   # v2_usb canlı takip + 6 ms USB model değiştirme arayüzü
+├── ISIK_TESTI_AC.bat                # Ters kare yasası ışık testi kısayolu
+├── ABLASYON_TEST_AC.bat             # 17 ablasyon FPGA tasarımını canlı test etme menüsü
+├── ABLASYON_TEK_KAYIT_AC.bat        # Tek 20 sn kaydı 17 fiziksel FPGA'da HIL ile koşturma menüsü
+├── fpga_live_monitor.py             # USB-UART üzerinden ~18 FPS canlı masaüstü izleme arayüzü
 ├── tools/
 │   ├── hil_verify_and_capture.py    # Win32 yerel seri port, HIL kare enjeksiyonu ve OSD çizici
-│   └── sim_eye_tracker.py           # Bit-doğru (bit-accurate) v9 göz takip simülatörü
+│   ├── sim_eye_tracker.py           # Bit-doğru (bit-accurate) v9 göz takip simülatörü
+│   └── ablasyon_*.py                # 17 parametreli FPGA ablasyon sentezi, bit-birebir & HIL doğrulama ve raporlama
 ├── fpga/
-│   ├── build.tcl                    # Gowin komut satırı sentezleme ve PnR betiği
-│   ├── eye_tracker_9k.gprj          # Gowin EDA proje dosyası
+│   ├── build.tcl                    # v1 (orijinal) Gowin sentezleme ve PnR betiği
+│   ├── eye_tracker_9k.gprj          # v1 Gowin EDA proje dosyası
+│   ├── v2/                          # v2 (HDMI + SD kart + sinir ağı) projesi
+│   ├── v2_usb/                      # v2_usb (HDMI'sız 10/26 BSRAM ana sistem) + ablasyon/ (17 parametreli tasarım)
 │   └── src/
 │       ├── top.v                    # Üst seviye (Top) modül
 │       ├── tang_nano_9k.cst         # Fiziksel pin ve voltaj kısıtları
@@ -128,13 +137,3 @@ Ayrıca kart üzerindeki **BL702 USB-UART (`COM7`, 921600 baud)** üzerinden hem
 ```powershell
 python fpga_live_monitor.py
 ```
-
----
-
-## Yol Haritası
-- [x] **Adım (a):** Tang Nano 9K LED, buton ark önleyici (debounce) ve durum makinesi doğrulaması
-- [x] **Adım (b):** OV7670 kameradan görüntü alma (`12.6 MHz` XCLK, SCCB başlatma, medyan filtreli DVP yakalama)
-- [x] **Adım (c):** Görüntüyü `640x480 @ 60Hz` HDMI ile yırtılmasız (ping-pong BSRAM) monitörde gösterme
-- [x] **Adım (d):** Gerçek zamanlı göz bebeği tespiti (`v9` 2B Eşmerkezli Disk-Çevre + Glint köprüleme + USB-UART HIL ve Canlı PC Monitörü)
-- [ ] **Adım (e):** 5-noktalı kalibrasyon ve sabit nokta (fixed-point) katsayı hesabı
-- [ ] **Adım (f):** Bakış noktasını ekranda canlı gösterme ve robot kol kontrolü

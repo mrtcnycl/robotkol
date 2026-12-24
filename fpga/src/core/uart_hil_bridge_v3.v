@@ -165,7 +165,7 @@ module uart_hil_bridge_v3 #(
     reg [1:0]  w_bayt_idx;
     reg [23:0] w_tampon;
 
-    assign uart_w_busy = (cmd_state == CMD_W_LOAD);
+    assign uart_w_busy = (cmd_state == CMD_W_LOAD) || uart_w_yaz;
 
     wire [6:0]  hil_y_sub = hil_pixel_y[7:1];
     wire [7:0]  hil_x_sub = hil_pixel_x[8:1];

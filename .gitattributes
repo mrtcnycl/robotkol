@@ -1,0 +1,3 @@
+# Gowin FPGA bitstream (.fs) dosyalarinin GitHub tarafindan F# olarak algilanmasini engelle
+*.fs linguist-detectable=false
+*.hex linguist-detectable=false

@@ -83,6 +83,7 @@ Bütün komutlar **proje klasöründe açılmış terminalde** yazılır:
   - **Hızlı kısayollar:**
     - `RONTGEN_AC.bat`: `~18.5 FPS` canlı eşmerkezli halkalı takip (`1=v5.1`, `2=v5.2`, `3=v6`, `4=v6.1` ile 6 ms'de USB'den canlı model değiştirme, `S=foto`).
     - `ISIK_TESTI_AC.bat`: `50 / 71 / 100 / 141 / 200 cm` ve `Işıksız` kademelerinde tek kayıtta **Eski Model vs Yeni Model** fiziksel FPGA karşılaştırması.
+    - `ABLASYON_TEST_AC.bat` ve `ABLASYON_TEK_KAYIT_AC.bat`: 17 ayrı parametreli FPGA tasarımıyla (modül M0→M3, 16/12/8-bit kuantizasyon, ROI şekli, `X`/`W` parametreleri) canlı test ve tek kayıtta otomatik fiziksel FPGA HIL ablasyon ölçümü (`tools/ablasyon_*.py`).
 
 ---
 
@@ -235,9 +236,3 @@ py -3.9 tools\yeni_tasarimi_yukle.py --liste
 | `sd_durum` kod 5 (dosya yok) | Dosya kartın en üst klasöründe ve tam `AGIRLIK.BIN` adıyla mı? |
 | `sd_durum` kod 6 (bozuk) | Dosyayı `analiz\model`'den yeniden kopyala. |
 | Canlı görüntü simsiyah | Kamera karanlığa bakıyor veya kapağı kapalı; ışığı aç, göze tut. |
-
-## F. Henüz yapılmayanlar
-1. **Ana sistem sürümü:** HDMI ve büyük görüntü belleği çıkar; Raspberry Pi USB'den bağlanır.
-2. **Kalibrasyon:** göz bebeği konumu → bakılan nokta.
-3. **Raspberry Pi örnek programı:** konumu okuyup robot kola iletmek.
-4. **GitHub klasörü ve raporun güncellenmesi.**

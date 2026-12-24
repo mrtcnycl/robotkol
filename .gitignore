@@ -25,6 +25,8 @@ __pycache__/
 # Derleme ve simülasyon çıktıları
 fpga/v2/impl/
 fpga/v2_usb/impl/
+fpga/v2_usb/ablasyon/impl/
+fpga/v2_usb/ablasyon/bitstreams/
 fpga/sim/calisma/
 fpga/sim/sd_imaj/
 analiz/sd_sim/
@@ -47,6 +49,7 @@ analiz/video_bilgi/
 analiz/isik_testi/
 analiz/dis_fotolar/
 analiz/rontgen/
+analiz/ablasyon/
 analiz/*.png
 paylasim/
 
