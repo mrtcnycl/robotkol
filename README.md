@@ -32,7 +32,7 @@ Ayrıca kart üzerindeki **BL702 USB-UART (`COM7`, 921600 baud)** üzerinden hem
   - Ekranda hedef ROI çerçevesi, algılanan koyu iris maskesi (kırmızı/macenta), göz bebeği sınırlayıcı kutusu ve tam boy yeşil hedef artısı (`+`) gerçek zamanlı çizilir (`osd_renderer.v`).
 - **USB-UART Donanım-Döngüde Test (HIL) ve Masaüstü Canlı Monitör (`uart_hil_bridge.v`)**:
   - HDMI kablosu takılı değilken bilgisayarda `CANLI_KAMERA_AC.bat` (veya `python fpga_live_monitor.py`) çalıştırılarak kamera görüntüsü ve FPGA göz takip katmanları **~18 FPS** hızında canlı izlenebilir.
-  - Bilgisayardaki test videoları (`test_videos/*.mp4`) UART üzerinden doğrudan fiziksel FPGA'ya akıtılarak donanım doğrulaması yapılabilir.
+  - Bilgisayardaki test videoları UART üzerinden doğrudan fiziksel FPGA'ya akıtılarak donanım doğrulaması yapılabilir.
 
 ---
 
@@ -92,7 +92,6 @@ Ayrıca kart üzerindeki **BL702 USB-UART (`COM7`, 921600 baud)** üzerinden hem
 │           ├── osd_renderer.v       # ROI, iris maskesi, yeşil hedef artısı ve durum çubuğu çizici
 │           ├── tmds_encoder.v       # DVI/HDMI 8b/10b TMDS kodlayıcı
 │           └── hdmi_tx.v            # OSER10 5:1 DDR diferansiyel HDMI verici
-└── test_videos/                     # Test videoları ve işlenmiş FPGA-OSD çıktı videoları
 ```
 
 ---
